@@ -6,11 +6,11 @@ The repository is being developed on a different machine from the target Lenovo.
 
 ## Quick start
 
-This config installer is for an **already-installed Arch Linux system**. It does not install Arch, partition or format disks, edit bootloaders, or modify fstab. Create a normal user with sudo access and working internet first. A fresh Arch installation may not include Git, so install it before cloning. Replace `REPOSITORY_URL` with the repository URL:
+This config installer is for an **already-installed Arch Linux system**. It does not install Arch, partition or format disks, edit bootloaders, or modify fstab. Create a normal user with sudo access and working internet first. A fresh Arch installation may not include Git, so install it before cloning. Replace `https://github.com/NotAI-fr/mango-lite.git` with the repository URL:
 
 ```sh
 sudo pacman -Syu --needed git
-git clone REPOSITORY_URL
+git clone https://github.com/NotAI-fr/mango-lite.git
 cd mango-lite
 ./install.sh
 ```
