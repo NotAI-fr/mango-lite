@@ -10,7 +10,7 @@ This config installer is for an **already-installed Arch Linux system**. It does
 
 ```sh
 sudo pacman -Syu --needed git
-git clone YOUR_REPOSITORY_URL
+git clone REPOSITORY_URL
 cd mango-lite
 ./install.sh
 ```
