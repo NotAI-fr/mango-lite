@@ -27,6 +27,7 @@ done
 [[ -n ${HOME:-} && $HOME == /* && -d $HOME ]] || { echo 'install: HOME must be an absolute path to an existing directory.' >&2; exit 1; }
 home_owner=$(stat -c '%u' -- "$HOME")
 [[ $home_owner == "$EUID" ]] || { echo 'install: HOME is not owned by the current user; refusing to deploy files there.' >&2; exit 1; }
+[[ ! -L $HOME/.local/bin/mango-lite ]] || { echo 'install: legacy runtime path is a symlink; inspect it and remove or retarget it manually before upgrading.' >&2; exit 1; }
 CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
 STATE_HOME=${XDG_STATE_HOME:-$HOME/.local/state}
 CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.cache}

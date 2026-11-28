@@ -29,6 +29,8 @@ Supported flags:
 
 Earlier releases installed runtime scripts in `~/.local/bin/mango-lite/`. The installer migrates only paths listed in the old managed-file inventory. It removes the old active path and keeps any user-modified contents, plus recorded pre-install originals, under the neutral XDG state directory so they can be recovered without leaving the branded runtime directory. Unchanged project copies are removed. New runtime scripts are deployed to `~/.config/mango/scripts/`.
 
+If the legacy runtime path is a symlink, the installer stops before changing the system or user files; inspect the symlink and resolve it manually before retrying.
+
 ## First boot
 
 1. Start Mango from a TTY using the Mango session entry, or launch `mango` directly if no session entry is present.
