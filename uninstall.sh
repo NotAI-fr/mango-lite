@@ -11,7 +11,7 @@ fi
 managed="$STATE_DIR/managed-files"; backup_map="$STATE_DIR/backup-map"; hash_map="$STATE_DIR/installed-hashes"
 [[ -f $managed ]] || { echo 'uninstall: no Mango Lite managed-file inventory found.'; exit 0; }
 echo 'This removes only inventoried project files and restores recorded backups.'
-echo 'Packages, services and unrelated files will not be changed.'
+echo 'Official packages, AUR packages, Paru, services and unrelated files will not be changed.'
 printf 'Continue? [y/N] '; read -r answer
 [[ $answer == [yY] ]] || { echo 'Uninstall cancelled.'; exit 0; }
 declare -A restored=()
@@ -51,4 +51,4 @@ while IFS= read -r target; do
   fi
 done <"$managed"
 rm -f -- "$managed" "$backup_map" "$hash_map"
-echo 'Files removed/restored. Empty directories, packages and services are left for manual review.'
+echo 'Files removed/restored. Empty directories, packages (including Paru) and services are left for manual review.'

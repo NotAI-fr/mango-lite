@@ -6,28 +6,19 @@ The repository is being developed on a different machine from the target Lenovo.
 
 ## Quick start
 
-This config installer is for an **already-installed Arch Linux system**. It does not install Arch, partition or format disks, edit bootloaders, or modify fstab. First create a normal user with sudo access and establish internet connectivity. Replace `REPOSITORY_URL` with the URL of your clone source once configured.
+This config installer is for an **already-installed Arch Linux system**. It does not install Arch, partition or format disks, edit bootloaders, or modify fstab. Create a normal user with sudo access and working internet first. Git is needed to clone; if it is not installed, run `sudo pacman -Syu --needed git` before these commands. Replace the placeholder with the repository URL:
 
 ```sh
-sudo pacman -Syu --needed git
-git clone REPOSITORY_URL
+git clone YOUR_REPOSITORY_URL
 cd mango-lite
-./install.sh --dry-run
 ./install.sh
 ```
 
-Run both installer commands as the normal user, not as root. The installer asks before installing official packages, deploys user configuration files, and backs up existing files it replaces. It does not change system services; see [installation notes](docs/installation.md) for the staged first-boot and optional Ly setup.
+Run `install.sh` as the normal user, not root. After one initial confirmation, it bootstraps Paru if needed, installs the complete official package set and required AUR applications with Paru, then backs up and deploys the user configuration. Package-manager prompts and AUR PKGBUILD review remain interactive. Ly, NetworkManager and Bluetooth service changes remain separate and explicitly prompted; see [installation notes](docs/installation.md).
 
-For an existing clone, the installation commands are:
+The AUR is community maintained and its packages are not officially vetted by Arch Linux. Review the PKGBUILDs and package transaction proposals before accepting them. Mango Lite asks Paru to retain its review process and never uses `--noconfirm` or `--skipreview`.
 
-```sh
-./install.sh --dry-run
-./install.sh
-```
-
-The installer refuses root, checks Arch/pacman/sudo, reviews official package names, uses `pacman -Syu --needed`, asks before package changes, backs up replaced user files, and records its managed files. Use `--skip-packages`, `--skip-config`, `--optional`, or `--hardware` as needed. See [installation notes](docs/installation.md) before enabling system services.
-
-Luciole remains the chosen file manager and is an optional AUR package (`luciole-git`). It is never built automatically and no AUR helper is installed. An existing `yay` or `paru` can be used only with `--aur-luciole` and a second explicit confirmation.
+For a no-change preview, run `./install.sh --dry-run`. Use `--skip-packages`, `--skip-config`, `--optional`, or `--hardware` when needed.
 
 ## Components
 
@@ -35,7 +26,7 @@ Luciole remains the chosen file manager and is an optional AUR package (`luciole
 - Graphics baseline: Mesa/OpenGL; Intel HD 505 uses the kernel `i915` driver. Intel media acceleration is optional; Vulkan and the Xorg-only `xf86-video-intel` are not included.
 - Terminal/launcher/bar/notifications: Kitty, Rofi, Waybar, Mako
 - Wallpaper/selector: Swaybg + a small Rofi list selector
-- File manager/power/lock/idle: Luciole (optional), wlogout, swaylock, swayidle
+- File manager/power/lock/idle: Luciole and wlogout (required AUR packages), swaylock, swayidle
 - Capture/clipboard: Grim + Slurp; adapted Rofi + cliphist + wl-clipboard
 - Portals: GTK file chooser and WLR ScreenCast/Screenshot backend; Rofi output chooser for portal screen sharing
 - Audio/network/brightness: PipeWire + WirePlumber, NetworkManager + Rofi/nmcli, brightnessctl
@@ -45,7 +36,7 @@ Luciole remains the chosen file manager and is an optional AUR package (`luciole
 
 ```text
 config/{mango,waybar,rofi,kitty,mako,wlogout,swaylock,xdg-desktop-portal,xdg-desktop-portal-wlr}/
-packages/{essential,optional,hardware,aur}.txt
+packages/{essential,optional,hardware,aur}.txt  # aur.txt lists required AUR applications
 scripts/{wallpaper,screenshot,clipboard,volume,brightness,network,...}
 docs/{design-audit,installation,keybindings,troubleshooting,target-hardware}.md
 install.sh  uninstall.sh
@@ -69,6 +60,6 @@ It writes `docs/target-hardware-report.txt`, omitting device serials, UUIDs, MAC
 
 ## Validation status
 
-Shell syntax validation, Waybar JSON parsing, CSS brace checks, installer dry-run, and an isolated deploy/repeat/uninstall simulation passed in the development workspace. ShellCheck and Mango are unavailable here, so Mango's `mango -c ~/.config/mango/config.conf -p` parser check remains for the target Arch system. Nothing has been run on the target Lenovo. The real package install, Ly session discovery, Waybar's Mango modules, DPMS, Wi-Fi, battery, brightness, audio, suspend/resume and performance need target testing.
+Local release checks cover Bash syntax, Waybar and wlogout JSON, CSS structure, Rofi theme parsing, installer dry-run, and isolated simulations of Paru bootstrap, existing-Paru detection, package failure, retry, repeat deployment, and backup behavior. Package operations used mocks; no real Paru build, official package transaction, or AUR package installation was performed. ShellCheck and Mango are unavailable here, so Mango's `mango -c ~/.config/mango/config.conf -p` parser check remains for the target Arch system. Nothing has been run on the target Lenovo. The real package install, Ly session discovery, Waybar's Mango modules, DPMS, Wi-Fi, battery, brightness, audio, suspend/resume and performance need target testing.
 
 See [installation notes](docs/installation.md), [keybindings](docs/keybindings.md), [troubleshooting](docs/troubleshooting.md), and the design audit for the precise mapping from i3.

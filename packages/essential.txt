@@ -8,7 +8,6 @@ mako
 swaybg
 swayidle
 swaylock
-wlogout
 grim
 slurp
 wl-clipboard

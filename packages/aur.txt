@@ -1,3 +1,4 @@
-# Optional AUR packages. Never installed by install.sh.
-# Requires an already installed AUR helper and explicit user approval.
+# Required AUR applications for the selected desktop.
+# Installed by default through Paru after PKGBUILD review and explicit package prompts.
+wlogout
 luciole-git

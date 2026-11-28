@@ -5,7 +5,7 @@
 | Shortcut | Action |
 |---|---|
 | Super+Q | Kitty terminal |
-| Super+E | Luciole file manager (optional AUR install) |
+| Super+E | Luciole file manager (required AUR install) |
 | Super+Space | Rofi application launcher |
 | Super+W | Wallpaper selector |
 | Super+V | Clipboard history; Enter copies the selected entry, select Clear to wipe history |
