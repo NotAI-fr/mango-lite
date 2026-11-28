@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+case "${1:-}" in
+  up) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1.5 ;;
+  down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+  mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+  *) echo 'usage: volume {up|down|mute}' >&2; exit 2 ;;
+esac

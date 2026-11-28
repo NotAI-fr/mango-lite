@@ -1,0 +1,13 @@
+# Optional official packages; opt into these during install.
+file-roller
+gvfs
+gvfs-mtp
+udisks2
+pavucontrol
+nm-connection-editor
+imv
+wev
+wlr-randr
+pciutils
+usbutils
+libinput-tools

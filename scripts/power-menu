@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+command -v wlogout >/dev/null 2>&1 || { echo 'power menu: wlogout is not installed' >&2; exit 127; }
+exec wlogout

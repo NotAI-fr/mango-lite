@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+for app in swayidle wlopm; do command -v "$app" >/dev/null 2>&1 || { echo "session-idle: required command not found: $app" >&2; exit 127; }; done
+exec swayidle -w \
+  timeout 300 '~/.local/bin/mango-lite/lock' \
+  timeout 600 'wlopm --off "*"' \
+  resume 'wlopm --on "*"' \
+  before-sleep '~/.local/bin/mango-lite/lock' \
+  after-resume 'wlopm --on "*"'

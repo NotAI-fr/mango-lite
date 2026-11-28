@@ -1,0 +1,15 @@
+# Target Laptop Hardware Audit
+
+Status: pending collection on the actual Lenovo after Arch Linux is installed.
+
+The development machine was not used to fill this report. The supplied target
+information is Intel Pentium N4200 (4 cores / 4 threads, 1.10 GHz base),
+Intel HD Graphics 505, and 1366x768 (16:9) display resolution; Lenovo BIOS
+6GCN20WW; System Model was reported as INVALID. These supplied details are
+not yet validated on the target.
+
+RAM, storage type/capacity, battery health, Wi-Fi chipset, Bluetooth
+presence, touchpad, boot mode and Secure Boot state remain unknown. Run
+`scripts/hardware-audit.sh` from this repository on the target Arch system to
+replace this file with detected results. The script omits serial numbers,
+UUIDs, MAC addresses and product keys.

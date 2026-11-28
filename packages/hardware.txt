@@ -1,0 +1,4 @@
+# Optional hardware-specific official packages; review after running hardware audit.
+bluez
+bluez-utils
+intel-media-driver

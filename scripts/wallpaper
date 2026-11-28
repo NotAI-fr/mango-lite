@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/mango-lite"
+STATE_FILE="$STATE_DIR/wallpaper"
+WALLPAPER_DIR="${MANGO_LITE_WALLPAPER_DIR:-${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers}"
+mkdir -p "$STATE_DIR"
+start_wallpaper() {
+  local image=$1
+  command -v swaybg >/dev/null 2>&1 || { echo 'wallpaper: swaybg is not installed' >&2; return 1; }
+  [[ -f $image ]] || { echo "wallpaper: image not found: $image" >&2; return 1; }
+  log=$(mktemp)
+  swaybg -i "$image" -m fill >"$log" 2>&1 &
+  new_pid=$!
+  sleep 0.3
+  if ! kill -0 "$new_pid" 2>/dev/null; then
+    cat "$log" >&2
+    rm -f -- "$log"
+    echo 'wallpaper: Swaybg could not load this image; keeping the previous wallpaper.' >&2
+    return 1
+  fi
+  if command -v pgrep >/dev/null 2>&1; then
+    while IFS= read -r pid; do [[ $pid == "$new_pid" ]] || kill "$pid" 2>/dev/null || true; done < <(pgrep -x swaybg || true)
+  fi
+  rm -f -- "$log"
+  printf '%s\n' "$image" >"$STATE_FILE"
+}
+case "${1:-}" in
+  restore)
+    if [[ -r $STATE_FILE ]]; then
+      image=$(<"$STATE_FILE")
+      if [[ -f $image ]]; then start_wallpaper "$image"; else echo 'wallpaper: saved image missing; choose another with Super+W' >&2; fi
+    else echo 'wallpaper: no saved wallpaper; choose one with Super+W' >&2; fi
+    ;;
+  set) [[ $# -eq 2 ]] || { echo 'usage: wallpaper set IMAGE' >&2; exit 2; }; start_wallpaper "$2" ;;
+  select)
+    command -v rofi >/dev/null 2>&1 || { echo 'wallpaper: rofi is not installed' >&2; exit 127; }
+    if [[ ! -d $WALLPAPER_DIR ]]; then notify-send 'Wallpaper selector' "Directory not found: $WALLPAPER_DIR" 2>/dev/null || echo "wallpaper: directory not found: $WALLPAPER_DIR" >&2; exit 0; fi
+    mapfile -d '' -t images < <(find "$WALLPAPER_DIR" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.bmp' -o -iname '*.tif' -o -iname '*.tiff' \) -print0 | sort -z)
+    ((${#images[@]})) || { notify-send 'Wallpaper selector' 'No supported images were found.' 2>/dev/null || true; exit 0; }
+    labels=(); for image in "${images[@]}"; do labels+=("$(basename "$image")"); done
+    choice=$(printf '%s\n' "${labels[@]}" | rofi -dmenu -i -p Wallpaper -format i) || exit 0
+    [[ $choice =~ ^[0-9]+$ ]] && ((choice < ${#images[@]})) && start_wallpaper "${images[$choice]}"
+    ;;
+  *) echo 'usage: wallpaper {restore|select|set IMAGE}' >&2; exit 2 ;;
+esac

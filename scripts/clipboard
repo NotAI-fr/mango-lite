@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# Standalone Wayland implementation of Mango Lite's clipboard chooser.
+# The original private script is not bundled; this uses cliphist's CLI and
+# Rofi's dmenu interface, then sends decoded text through wl-copy.
+for app in cliphist rofi wl-copy; do
+  command -v "$app" >/dev/null 2>&1 || {
+    echo "clipboard: required command not found: $app" >&2
+    exit 127
+  }
+done
+
+menu=$(mktemp)
+trap 'rm -f -- "$menu"' EXIT
+printf 'CLEAR\t Clear clipboard history\n' >"$menu"
+cliphist list >>"$menu"
+
+if ! selection=$(rofi -dmenu -i -p Clipboard -display-columns 2 <"$menu"); then
+  exit 0
+fi
+[[ -n $selection ]] || exit 0
+
+case "$selection" in
+  $'CLEAR\t'*) cliphist wipe ;;
+  *) printf '%s\n' "$selection" | cliphist decode | wl-copy ;;
+esac

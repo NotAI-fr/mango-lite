@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+command -v nmcli >/dev/null 2>&1 || { echo 'network: NetworkManager (nmcli) is not installed' >&2; exit 127; }
+action=${1:-menu}
+if [[ $action == status ]]; then
+  if ! nmcli -t -f STATE general 2>/dev/null | grep -q '^connected'; then printf '{"text":"󰤭 offline","tooltip":"No active network connection"}\n'; exit 0; fi
+  name=$(nmcli -t --escape yes -f NAME,TYPE connection show --active 2>/dev/null | sed -n '/:802-11-wireless$/ {s/:802-11-wireless$//;p;q;}')
+  [[ -n $name ]] || name=connected
+  name=${name//\\:/\:}
+  name=${name//\\/\\\\}; name=${name//\"/\\\"}; name=${name//$'\n'/ }
+  printf '{"text":"󰤨 %s","tooltip":"Connected network: %s"}\n' "$name" "$name"
+  exit 0
+fi
+[[ $action == menu ]] || { echo 'usage: network {status|menu}' >&2; exit 2; }
+command -v rofi >/dev/null 2>&1 || { echo 'network: rofi is not installed' >&2; exit 127; }
+choice=$(printf '󰤭 Toggle Wi-Fi off\n󰤨 Choose Wi-Fi network\n' | rofi -dmenu -i -p Network) || exit 0
+case "$choice" in
+  '󰤭 Toggle Wi-Fi off') nmcli radio wifi off; exit 0 ;;
+  '󰤨 Choose Wi-Fi network') nmcli radio wifi on; nmcli device wifi rescan || true ;;
+  *) exit 0 ;;
+esac
+ssids=(); securities=(); labels=()
+while IFS= read -r record; do
+  security=${record##*:}; ssid=${record%:*}
+  ssid=${ssid//\\:/\:}; security=${security//\\:/\:}
+  [[ -n $ssid ]] || continue
+  key="$ssid [$security]"
+  [[ " ${labels[*]} " == *" $key "* ]] && continue
+  ssids+=("$ssid"); securities+=("$security"); labels+=("$key")
+done < <(nmcli -t --escape yes -f SSID,SECURITY device wifi list)
+((${#ssids[@]})) || { notify-send 'Network' 'No named Wi-Fi networks found.' 2>/dev/null || true; exit 0; }
+index=$(printf '%s\n' "${labels[@]}" | rofi -dmenu -i -p Wi-Fi -format i) || exit 0
+[[ $index =~ ^[0-9]+$ ]] && ((index < ${#ssids[@]})) || exit 0
+ssid=${ssids[$index]}; security=${securities[$index]}
+if [[ $security == '--' || -z $security ]]; then nmcli device wifi connect "$ssid"; else
+  password=$(rofi -dmenu -password -p "Password for $ssid") || exit 0
+  [[ -n $password ]] && nmcli device wifi connect "$ssid" password "$password"
+fi

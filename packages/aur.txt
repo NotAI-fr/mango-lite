@@ -1,0 +1,3 @@
+# Optional AUR packages. Never installed by install.sh.
+# Requires an already installed AUR helper and explicit user approval.
+luciole-git

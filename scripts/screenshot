@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+mode=${1:-area}
+directory=${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots
+mkdir -p "$directory"
+output="$directory/$(date +%Y-%m-%d_%H%M%S).png"
+need() { command -v "$1" >/dev/null 2>&1 || { echo "screenshot: required command not found: $1" >&2; exit 127; }; }
+need grim
+case "$mode" in
+  full) grim "$output" ;;
+  area|area-clipboard)
+    need slurp; geometry=$(slurp) || exit 0
+    grim -g "$geometry" "$output"
+    if [[ $mode == area-clipboard ]]; then need wl-copy; wl-copy --type image/png <"$output"; fi ;;
+  clipboard) need wl-copy; grim - | wl-copy --type image/png; exit 0 ;;
+  *) echo 'usage: screenshot {full|area|area-clipboard|clipboard}' >&2; exit 2 ;;
+esac
+notify-send 'Screenshot saved' "$output" 2>/dev/null || true

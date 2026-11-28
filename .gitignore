@@ -1,0 +1,35 @@
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Generated build, test and temporary output
+/build/
+/dist/
+/coverage/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# User wallpaper collections are deliberately kept outside this repository.
+/Wallpapers/
+/wallpapers/
+/Walls/
+/Pictures/Wallpapers/
+/Pictures/Walls/
+/.publishing-copy/

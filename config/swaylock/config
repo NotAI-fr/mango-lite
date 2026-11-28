@@ -1,0 +1,15 @@
+font=JetBrainsMono Nerd Font
+color=000000
+inside-color=000000cc
+ring-color=555555
+key-hl-color=D3D3D3
+text-color=D3D3D3
+inside-ver-color=000000cc
+ring-ver-color=D3D3D3
+text-ver-color=D3D3D3
+inside-wrong-color=000000cc
+ring-wrong-color=ffffff
+text-wrong-color=ffffff
+indicator
+indicator-radius=100
+indicator-thickness=7
