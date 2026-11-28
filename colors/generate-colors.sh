@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 COLOR_DIR=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-PALETTE=${MANGO_LITE_PALETTE:-$COLOR_DIR/palette.conf}
+PALETTE=${PALETTE_SOURCE:-$COLOR_DIR/palette.conf}
 TEMPLATES="$COLOR_DIR/apps"
 if [[ $COLOR_DIR == */mango/colors ]]; then
   default_output=${COLOR_DIR%/mango/colors}
@@ -78,8 +78,8 @@ render() {
 
 render "$TEMPLATES/mango.conf.in" "$OUTPUT_ROOT/mango/colors.conf"
 render "$TEMPLATES/kitty.conf.in" "$OUTPUT_ROOT/kitty/colors.conf"
-render "$TEMPLATES/rofi.rasi.in" "$OUTPUT_ROOT/rofi/mango-colors.rasi"
-render "$TEMPLATES/waybar.css.in" "$OUTPUT_ROOT/waybar/mango-colors.css"
+render "$TEMPLATES/rofi.rasi.in" "$OUTPUT_ROOT/rofi/colors.rasi"
+render "$TEMPLATES/waybar.css.in" "$OUTPUT_ROOT/waybar/colors.css"
 render "$TEMPLATES/mako.conf.in" "$OUTPUT_ROOT/mako/colors.conf"
-render "$TEMPLATES/wlogout.css.in" "$OUTPUT_ROOT/wlogout/mango-colors.css"
+render "$TEMPLATES/wlogout.css.in" "$OUTPUT_ROOT/wlogout/colors.css"
 render "$TEMPLATES/swaylock.conf.in" "$OUTPUT_ROOT/swaylock/config"

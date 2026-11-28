@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/mango-lite"
-STATE_FILE="$STATE_DIR/wallpaper"
-WALLPAPER_DIR="${MANGO_LITE_WALLPAPER_DIR:-${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers}"
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper/current"
+STATE_DIR=${STATE_FILE%/*}
+WALLPAPER_DIR="${WALLPAPER_SOURCE_DIR:-${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers}"
 mkdir -p "$STATE_DIR"
 start_wallpaper() {
   local image=$1

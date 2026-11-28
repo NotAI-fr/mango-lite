@@ -13,7 +13,7 @@ Reference: the separate `~/dotfiles` directory (read-only). The source repo incl
 - **Kitty:** retain no decorations, opacity 0.85, initial 140x35 cell dimensions, five-pixel padding, three-pixel split padding, true color, beam cursor, Ctrl+V paste map and original terminal palette.
 - **Notification behavior:** Dunst is top-right, 380px wide, 12px padding, icon left, 2px frame, JetBrains Mono 11, progress bars, 3s low / 8s normal / persistent critical urgency. Mako is configured with the same position/size, palette, icon support, timeout categories and progress indication.
 - **Scripts and actions:** adapt the existing cliphist clipboard history. The elaborate X11 wallpaper picker at `rofi/wallpaper-picker.sh` is intentionally simplified to a filename list + Rofi selection, saving one wallpaper state file and applying it through Swaybg. Brightness keybindings remain keyboard-driven, now using `brightnessctl`. Existing media keys use PipeWire's `wpctl` and `playerctl`.
-- **Wallpaper artwork:** the source holds large collections in `Walls/` and `Pictures/Walls` is used by the picker. Nothing is copied into this repo; target users point the selector at `~/Pictures/Wallpapers` or set `MANGO_LITE_WALLPAPER_DIR`.
+- **Wallpaper artwork:** the source holds large collections in `Walls/` and `Pictures/Walls` is used by the picker. Nothing is copied into this repo; target users point the selector at `~/Pictures/Wallpapers` or set `WALLPAPER_SOURCE_DIR`.
 
 ## Source files inspected
 

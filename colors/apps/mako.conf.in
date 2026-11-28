@@ -1,4 +1,3 @@
-# Generated from palette.conf. Do not edit by hand.
 background-color=@mako.background@
 text-color=@base.foreground@
 border-color=@base.border@

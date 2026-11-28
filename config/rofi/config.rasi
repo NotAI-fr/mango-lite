@@ -5,5 +5,5 @@ configuration {
     display-drun: "Apps";
     display-run: "Run";
 }
-@import "mango-colors.rasi"
-@import "mango-lite.rasi"
+@import "colors.rasi"
+@import "monochrome.rasi"

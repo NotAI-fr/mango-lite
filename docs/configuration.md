@@ -17,7 +17,7 @@ App configuration stays in each application's normal XDG directory. Runtime scri
 
 3. Restart or reload the affected applications.
 
-Generated files are labeled and should not be edited directly. The generator uses Bash only, validates palette entries and writes Mango, Kitty, Rofi, Waybar, Mako, wlogout and swaylock-native formats. Mango, Kitty, Rofi, Waybar, Mako and wlogout use their native include mechanisms. Swaylock's generated config is complete because its documented config has no include directive. If you rerun the installer after editing the installed palette, it detects that edit and uses it to regenerate the app colors.
+Generated files are native application output and should not be edited directly. The generator uses Bash only, validates palette entries and writes Mango, Kitty, Rofi, Waybar, Mako, wlogout and swaylock-native formats. Mango, Kitty, Rofi, Waybar, Mako and wlogout use their native include mechanisms. Swaylock's generated config is complete because its documented config has no include directive. If you rerun the installer after editing the installed palette, it detects that edit and uses it to regenerate the app colors.
 
 ## Script locations
 

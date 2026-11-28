@@ -1,4 +1,3 @@
-/* Generated from palette.conf. Do not edit by hand. */
 @define-color mango_fg @base.foreground@;
 @define-color mango_muted @base.muted@;
 @define-color mango_inactive @base.inactive@;

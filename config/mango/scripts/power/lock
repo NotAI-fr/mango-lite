@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-state_file="${XDG_STATE_HOME:-$HOME/.local/state}/mango-lite/wallpaper"
+state_file="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper/current"
 command -v swaylock >/dev/null 2>&1 || { echo 'lock: swaylock is not installed' >&2; exit 127; }
 if [[ -r $state_file ]]; then image=$(<"$state_file"); [[ -f $image ]] && exec swaylock -f -i "$image" -s fill; fi
 exec swaylock -f

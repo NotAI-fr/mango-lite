@@ -1,4 +1,3 @@
-# Generated from palette.conf. Do not edit by hand.
 root_color=@mango.background_argb@
 border_color=@mango.border_argb@
 focus_color=@mango.accent_argb@

@@ -1,4 +1,3 @@
-/* Generated from palette.conf. Do not edit by hand. */
 * {
     background: @rofi.background@;
     background-alt: @rofi.background_alt@;

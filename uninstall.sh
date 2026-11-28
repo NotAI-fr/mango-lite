@@ -3,13 +3,13 @@ set -Eeuo pipefail
 ((EUID != 0)) || { echo 'uninstall: run as your normal user, not root.' >&2; exit 1; }
 [[ -n ${HOME:-} && $HOME == /* && -d $HOME ]] || { echo 'uninstall: HOME must be an absolute path to an existing directory.' >&2; exit 1; }
 [[ $(stat -c '%u' -- "$HOME") == "$EUID" ]] || { echo 'uninstall: HOME is not owned by the current user.' >&2; exit 1; }
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/mango-lite/install"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/install"
 [[ $STATE_DIR == /* ]] || { echo 'uninstall: XDG_STATE_HOME must be an absolute path.' >&2; exit 1; }
 if [[ -e $STATE_DIR ]]; then
   [[ $(stat -c '%u' -- "$STATE_DIR") == "$EUID" ]] || { echo 'uninstall: state directory is not owned by the current user.' >&2; exit 1; }
 fi
 managed="$STATE_DIR/managed-files"; backup_map="$STATE_DIR/backup-map"; hash_map="$STATE_DIR/installed-hashes"
-[[ -f $managed ]] || { echo 'uninstall: no Mango Lite managed-file inventory found.'; exit 0; }
+[[ -f $managed ]] || { echo 'uninstall: no managed-file inventory found.'; exit 0; }
 echo 'This removes only inventoried project files and restores recorded backups.'
 echo 'Official packages, AUR packages, Paru, services and unrelated files will not be changed.'
 printf 'Continue? [y/N] '; read -r answer

@@ -1,4 +1,3 @@
-/* Generated from palette.conf. Do not edit by hand. */
 @define-color mango_bg @wlogout.background_rgba@;
 @define-color mango_button_bg @wlogout.button_rgba@;
 @define-color mango_fg @base.foreground@;

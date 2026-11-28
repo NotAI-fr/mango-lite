@@ -1,4 +1,3 @@
-# Generated from palette.conf. Do not edit by hand.
 foreground @kitty.foreground@
 background @kitty.background@
 selection_foreground @kitty.background@

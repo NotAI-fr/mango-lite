@@ -15,7 +15,7 @@ cd mango-lite
 
 Run `./install.sh` as the normal user, never as root. The installer summarizes official packages, required AUR packages, Paru bootstrap, configuration deployment and service changes, then asks for one confirmation. Paru displays its PKGBUILD for review and runs `makepkg -si` without sudo. Paru/pacman keep their interactive package and transaction prompts; inspect proposed removals or replacements and decline unexpected changes. The AUR is community maintained and not officially vetted by Arch.
 
-The installer deploys configs and scripts under XDG config locations, generates native color files from the central palette, and records backups and hashes under `$XDG_STATE_HOME/mango-lite/install` (default `~/.local/state/mango-lite/install`). If an existing unrelated file occupies a target, its timestamped backup is retained. On repeat installs, user-modified managed files are preserved and reported.
+The installer deploys configs and scripts under XDG config locations, generates native color files from the central palette, and records backups and hashes under `$XDG_STATE_HOME/dotfiles/install` (default `~/.local/state/dotfiles/install`). Paru bootstrap logs and build files use `~/.local/state/paru/logs` and `~/.cache/paru/builds`. These neutral XDG locations contain only installer bookkeeping, package logs or temporary build files. If an existing unrelated config occupies a target, its timestamped backup is retained. On repeat installs, user-modified managed files are preserved and reported.
 
 Supported flags:
 
@@ -27,7 +27,7 @@ Supported flags:
 
 ## Upgrade from the older layout
 
-Earlier releases installed runtime scripts in `~/.local/bin/mango-lite/`. The refactored installer migrates only paths listed in the old managed-file inventory. It restores the latest recorded pre-install backup when the old project copy is unchanged; otherwise it removes only that unchanged project copy. A user-modified old script is retained and removed from the installer inventory so later uninstall cannot delete it. New runtime scripts are deployed to `~/.config/mango/scripts/`.
+Earlier releases installed runtime scripts in `~/.local/bin/mango-lite/`. The installer migrates only paths listed in the old managed-file inventory. It removes the old active path and keeps any user-modified contents, plus recorded pre-install originals, under the neutral XDG state directory so they can be recovered without leaving the branded runtime directory. Unchanged project copies are removed. New runtime scripts are deployed to `~/.config/mango/scripts/`.
 
 ## First boot
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 mode=${1:-area}
-directory=${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots
+directory="${HOME}/Pictures/Screenshots"
 mkdir -p "$directory"
 output="$directory/$(date +%Y-%m-%d_%H%M%S).png"
 need() { command -v "$1" >/dev/null 2>&1 || { echo "screenshot: required command not found: $1" >&2; exit 127; }; }
