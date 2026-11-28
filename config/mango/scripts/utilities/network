@@ -2,12 +2,36 @@
 set -Eeuo pipefail
 command -v nmcli >/dev/null 2>&1 || { echo 'network: NetworkManager (nmcli) is not installed' >&2; exit 127; }
 action=${1:-menu}
+json_escape() {
+  local value=$1 escaped='' character code index
+  local LC_ALL=C
+  for ((index = 0; index < ${#value}; index++)); do
+    character=${value:index:1}
+    case "$character" in
+      \\) escaped+='\\' ;;
+      '"') escaped+='\"' ;;
+      $'\b') escaped+='\b' ;;
+      $'\f') escaped+='\f' ;;
+      $'\n') escaped+='\n' ;;
+      $'\r') escaped+='\r' ;;
+      $'\t') escaped+='\t' ;;
+      *)
+        printf -v code '%d' "'$character"
+        if ((code < 32)); then
+          printf -v character '\\u%04x' "$code"
+        fi
+        escaped+=$character
+        ;;
+    esac
+  done
+  printf '%s' "$escaped"
+}
 if [[ $action == status ]]; then
   if ! nmcli -t -f STATE general 2>/dev/null | grep -q '^connected'; then printf '{"text":"󰤭 offline","tooltip":"No active network connection"}\n'; exit 0; fi
   name=$(nmcli -t --escape yes -f NAME,TYPE connection show --active 2>/dev/null | sed -n '/:802-11-wireless$/ {s/:802-11-wireless$//;p;q;}')
   [[ -n $name ]] || name=connected
   name=${name//\\:/\:}
-  name=${name//\\/\\\\}; name=${name//\"/\\\"}; name=${name//$'\n'/ }
+  name=$(json_escape "$name")
   printf '{"text":"󰤨 %s","tooltip":"Connected network: %s"}\n' "$name" "$name"
   exit 0
 fi

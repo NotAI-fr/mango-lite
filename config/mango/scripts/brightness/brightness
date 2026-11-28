@@ -1,13 +1,31 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 action=${1:-status}
-if ! command -v brightnessctl >/dev/null 2>&1; then echo '{"text":"󰃞 n/a","tooltip":"brightnessctl is not installed"}'; exit 0; fi
+if ! command -v brightnessctl >/dev/null 2>&1; then
+  if [[ $action == status ]]; then
+    printf '{"text":"󰃞 n/a","tooltip":"Display brightness unavailable: brightnessctl is not installed"}\n'
+    exit 0
+  fi
+  echo 'brightness: brightnessctl is not installed' >&2
+  exit 127
+fi
 case "$action" in
   up) brightnessctl set 5%+ >/dev/null ;;
   down) brightnessctl set 5%- >/dev/null ;;
   status)
-    percent=$(brightnessctl -m 2>/dev/null | awk -F, 'NR==1 {gsub(/%/,"",$5); print $5}')
-    [[ $percent =~ ^[0-9]+$ ]] || percent='?'
-    printf '{"text":"󰃞 %s%%","tooltip":"Display brightness: %s%%"}\n' "$percent" "$percent" ;;
+    if ! report=$(brightnessctl -m 2>&1); then
+      diagnostic=${report//$'\n'/; }
+      [[ -n $diagnostic ]] || diagnostic='no readable backlight device was found'
+      printf 'brightness: status unavailable: %s\n' "$diagnostic" >&2
+      printf '{"text":"󰃞 n/a","tooltip":"Display brightness unavailable; see session log for the brightnessctl error"}\n'
+      exit 0
+    fi
+    percent=$(awk -F, 'NR==1 {gsub(/%/,"",$5); print $5}' <<<"$report")
+    if [[ $percent =~ ^[0-9]+$ ]]; then
+      printf '{"text":"󰃞 %s%%","tooltip":"Display brightness: %s%%"}\n' "$percent" "$percent"
+    else
+      printf 'brightness: status unavailable: brightnessctl returned no percentage in its status output\n' >&2
+      printf '{"text":"󰃞 n/a","tooltip":"Display brightness unavailable: no backlight percentage was reported"}\n'
+    fi ;;
   *) echo 'usage: brightness {status|up|down}' >&2; exit 2 ;;
 esac

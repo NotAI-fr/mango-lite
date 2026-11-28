@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 if command -v luciole >/dev/null 2>&1; then exec luciole; fi
-notify-send 'File manager' 'Luciole is optional (AUR package luciole-git). Install it to use Super+E.' 2>/dev/null || echo 'Luciole is not installed. See README for the optional AUR path.' >&2
+notify-send 'File manager' 'Luciole is missing. Rerun the installer to install the required luciole-git package.' 2>/dev/null || echo 'Luciole is missing. Rerun the installer to install required package luciole-git.' >&2

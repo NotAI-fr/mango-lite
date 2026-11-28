@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+for app in xdg-mime xdg-open; do
+  command -v "$app" >/dev/null 2>&1 || {
+    echo "browser: required command not found: $app" >&2
+    exit 127
+  }
+done
+
+# Respect an explicit BROWSER or either existing web scheme association.
+http_default=$(xdg-mime query default x-scheme-handler/http 2>/dev/null || true)
+https_default=$(xdg-mime query default x-scheme-handler/https 2>/dev/null || true)
+html_default=$(xdg-mime query default text/html 2>/dev/null || true)
+xhtml_default=$(xdg-mime query default application/xhtml+xml 2>/dev/null || true)
+settings_default=$(xdg-settings get default-web-browser 2>/dev/null || true)
+browser_default=${http_default:-${https_default:-${html_default:-${xhtml_default:-$settings_default}}}}
+
+if [[ -n ${BROWSER:-} ]]; then
+  exec xdg-open about:blank
+fi
+
+if [[ -z $browser_default ]]; then
+  if [[ -f /usr/share/applications/firefox.desktop ]]; then
+    xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
+    xdg-settings set default-web-browser firefox.desktop >/dev/null 2>&1 || true
+    browser_default=firefox.desktop
+  else
+    echo 'browser: Firefox is unavailable and no default browser is configured.' >&2
+    exit 127
+  fi
+fi
+
+if command -v gtk-launch >/dev/null 2>&1; then
+  if gtk-launch "${browser_default%.desktop}" about:blank; then exit 0; fi
+fi
+exec xdg-open about:blank

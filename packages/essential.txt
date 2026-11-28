@@ -1,6 +1,7 @@
 # Required official Arch repository packages for the core desktop.
 mesa
 mangowm
+firefox
 kitty
 rofi
 waybar
@@ -32,3 +33,4 @@ pipewire-audio
 xdg-utils
 libnotify
 dbus
+pavucontrol

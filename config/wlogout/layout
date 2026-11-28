@@ -6,7 +6,7 @@
 },
 {
     "label" : "logout",
-    "action" : "mmsg -d quit",
+    "action" : "mmsg dispatch quit",
     "text" : "Logout",
     "keybind" : "e"
 },

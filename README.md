@@ -5,7 +5,7 @@ A modular, i3-inspired Arch Linux desktop configuration for MangoWC that preserv
 ## Requirements
 
 - Arch Linux already installed, with a normal user that has sudo access and working internet.
-- Git to clone this repository. The installer handles the remaining official packages, Paru bootstrap and required AUR packages.
+- Git to clone this repository. The installer handles the remaining official packages, including Firefox and the audio mixer, Paru bootstrap and required AUR packages.
 
 ## Installation
 

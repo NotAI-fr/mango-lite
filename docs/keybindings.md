@@ -4,7 +4,7 @@
 
 | Shortcut | Action |
 |---|---|
-| Super+R | Open the default browser at a blank page with `xdg-open about:blank`. |
+| Super+R | Open the default browser at a blank page through `scripts/utilities/browser`. Firefox is installed by default and becomes the HTTP/HTTPS default only if no browser preference exists. |
 | Super+Shift+R | Reload Mango configuration. |
 | Super+Q | Open Kitty. |
 | Super+E | Open Luciole using `scripts/utilities/open-files`. |

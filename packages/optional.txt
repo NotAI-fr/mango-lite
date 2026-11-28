@@ -3,7 +3,6 @@ file-roller
 gvfs
 gvfs-mtp
 udisks2
-pavucontrol
 nm-connection-editor
 imv
 wev
