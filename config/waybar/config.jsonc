@@ -22,10 +22,10 @@
   },
   "tray": { "icon-size": 16, "spacing": 6 },
   "custom/network-menu": {
-    "exec": "~/.local/bin/mango-lite/network status",
+    "exec": "'@MANGO_CONFIG_DIR@/scripts/utilities/network' status",
     "interval": 10,
     "max-length": 20,
-    "on-click": "~/.local/bin/mango-lite/network menu",
+    "on-click": "'@MANGO_CONFIG_DIR@/scripts/utilities/network' menu",
     "return-type": "json"
   },
   "pulseaudio": {
@@ -37,10 +37,10 @@
     "scroll-step": 5
   },
   "custom/brightness": {
-    "exec": "~/.local/bin/mango-lite/brightness status",
+    "exec": "'@MANGO_CONFIG_DIR@/scripts/brightness/brightness' status",
     "interval": 10,
-    "on-scroll-up": "~/.local/bin/mango-lite/brightness up",
-    "on-scroll-down": "~/.local/bin/mango-lite/brightness down",
+    "on-scroll-up": "'@MANGO_CONFIG_DIR@/scripts/brightness/brightness' up",
+    "on-scroll-down": "'@MANGO_CONFIG_DIR@/scripts/brightness/brightness' down",
     "return-type": "json"
   },
   "battery": {
@@ -51,5 +51,5 @@
     "interval": 60
   },
   "clock": { "format": "󰃭 {:%a %d %b %H:%M}", "tooltip-format": "{:%A, %d %B %Y}", "interval": 30 },
-  "custom/power": { "format": "󰐥", "tooltip": false, "on-click": "~/.local/bin/mango-lite/power-menu" }
+  "custom/power": { "format": "󰐥", "tooltip": false, "on-click": "'@MANGO_CONFIG_DIR@/scripts/power/power-menu'" }
 }

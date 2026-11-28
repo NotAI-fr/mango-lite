@@ -1,0 +1,12 @@
+/* Generated from palette.conf. Do not edit by hand. */
+* {
+    background: @rofi.background@;
+    background-alt: @rofi.background_alt@;
+    foreground: @rofi.foreground@;
+    selected: @base.selected@;
+    active: @rofi.active@;
+    urgent: @rofi.urgent@;
+    window-background: @rofi.window_background@;
+    border-color: @rofi.border@;
+    black: @base.background@;
+}

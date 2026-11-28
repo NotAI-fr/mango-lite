@@ -1,3 +1,4 @@
+@import "mango-colors.css";
 * {
   font-family: "JetBrainsMono Nerd Font", "FiraMono Nerd Font", monospace;
   font-size: 13px;
@@ -5,22 +6,22 @@
   min-height: 0;
 }
 window#waybar {
-  background: rgba(0, 0, 0, 0.78);
-  color: #D3D3D3;
-  border-bottom: 2px solid #D3D3D3;
+  background: @mango_bar_bg;
+  color: @mango_fg;
+  border-bottom: 2px solid @mango_fg;
 }
 #workspaces, #window, #tray, #custom-network-menu, #pulseaudio,
 #custom-brightness, #battery, #clock, #custom-power {
   padding: 0 5px;
   margin: 0 1px;
-  color: #D3D3D3;
+  color: @mango_fg;
 }
-#workspaces button { color: #555555; padding: 0 5px; border-radius: 0; }
-#workspaces button.active { color: #000000; background: #D3D3D3; }
-#workspaces button.empty { color: #555555; }
-#workspaces button.urgent, #battery.critical { color: #FFFFFF; }
-#workspaces button:hover { background: #555555; color: #FFFFFF; box-shadow: none; }
-#window { color: #D3D3D3; }
-#custom-network-menu, #pulseaudio, #custom-brightness, #battery, #clock, #custom-power { color: #D3D3D3; }
-#custom-power:hover { background: #555555; }
-tooltip { background: rgba(0, 0, 0, 0.94); border: 1px solid #555555; color: #D3D3D3; }
+#workspaces button { color: @mango_muted; padding: 0 5px; border-radius: 0; }
+#workspaces button.active { color: @mango_active_fg; background: @mango_active_bg; }
+#workspaces button.empty { color: @mango_inactive; }
+#workspaces button.urgent, #battery.critical { color: @mango_urgent; }
+#workspaces button:hover { background: @mango_hover_bg; color: @mango_hover_fg; box-shadow: none; }
+#window { color: @mango_fg; }
+#custom-network-menu, #pulseaudio, #custom-brightness, #battery, #clock, #custom-power { color: @mango_fg; }
+#custom-power:hover { background: @mango_muted; }
+tooltip { background: @mango_tooltip_bg; border: 1px solid @mango_border; color: @mango_fg; }

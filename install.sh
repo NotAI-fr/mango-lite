@@ -72,7 +72,8 @@ if ((SKIP_CONFIG)); then
   echo '  Configuration deployment: skipped'
 else
   echo "  User configs: $CONFIG_HOME/{mango,waybar,rofi,kitty,mako,wlogout,swaylock,xdg-desktop-portal,xdg-desktop-portal-wlr}/"
-  echo '  Utility scripts: ~/.local/bin/mango-lite/'
+  echo "  Desktop scripts: $CONFIG_HOME/mango/scripts/ (inside the Mango config tree)"
+  echo "  Shared palette: $CONFIG_HOME/mango/colors/palette.conf; generated colors are deployed to native app configs"
   echo '  Existing destinations: timestamped backup; inventory in XDG state'
 fi
 echo '  Services: unchanged; Ly, NetworkManager and Bluetooth remain a separate prompted step'
@@ -179,43 +180,114 @@ if ((!SKIP_CONFIG)); then
     [[ -f ${temp_backups:-} ]] && awk '!seen[$0]++' "$temp_backups" >"$backup_map"
     [[ -f ${temp_hashes:-} ]] && tac "$temp_hashes" | awk -F '|' '!seen[$1]++' | tac >"$hash_map"
   }
-  trap 'persist_inventory; rm -f -- "${temp_managed:-}" "${temp_backups:-}" "${temp_hashes:-}"' EXIT
+  generated_root=''
+  trap 'persist_inventory; rm -f -- "${temp_managed:-}" "${temp_backups:-}" "${temp_hashes:-}"; [[ -z ${generated_root:-} ]] || rm -rf -- "$generated_root"' EXIT
   stamp=$(date +%Y%m%d-%H%M%S)-$$
   is_managed() { grep -Fqx -- "$1" "$temp_managed" 2>/dev/null; }
   previous_hash() { awk -F '|' -v target="$1" '$1 == target { hash=$2 } END { print hash }' "$temp_hashes"; }
   deploy() {
-    local source=$1 target=$2 backup
+    local source=$1 target=$2 backup backup_relative old_hash current_hash target_owner source_for_copy expanded escaped_config
+    source_for_copy=$source
+    if grep -Fq '@MANGO_CONFIG_DIR@' "$source"; then
+      expanded=$(mktemp "$generated_root/expanded.XXXXXX")
+      escaped_config=${CONFIG_HOME//\\/\\\\}
+      escaped_config=${escaped_config//&/\\&}
+      escaped_config=${escaped_config//|/\\|}
+      sed "s|@MANGO_CONFIG_DIR@|$escaped_config/mango|g" "$source" >"$expanded"
+      source_for_copy=$expanded
+    fi
     mkdir -p "$(dirname -- "$target")"
     if [[ -e $target || -L $target ]]; then
       target_owner=$(stat -c '%u' -- "$target" 2>/dev/null || true)
       [[ $target_owner == "$EUID" ]] || { echo "install: refusing to replace a file not owned by this user: $target" >&2; return 1; }
       old_hash=$(previous_hash "$target")
       current_hash=$(sha256sum -- "$target" 2>/dev/null | awk '{print $1}' || true)
+      if is_managed "$target" && [[ -n $old_hash && $current_hash != "$old_hash" ]]; then
+        printf '  preserved user-modified managed file %s\n' "${target#"$HOME"/}"
+        return 0
+      fi
       if ! is_managed "$target" || [[ -n $old_hash && $current_hash != "$old_hash" ]]; then
-        backup="$STATE_DIR/backups/$stamp/${target#"$HOME"/}"
+        backup_relative=${target#/}
+        backup="$STATE_DIR/backups/$stamp/$backup_relative"
         mkdir -p "$(dirname -- "$backup")"
         cp -a -- "$target" "$backup"
         printf '%s|%s\n' "$target" "$backup" >>"$temp_backups"
       fi
       [[ -L $target ]] && rm -- "$target"
     fi
-    cp -- "$source" "$target"
+    cp -a -- "$source_for_copy" "$target"
     chmod u+rwX,go+rX "$target"
     is_managed "$target" || printf '%s\n' "$target" >>"$temp_managed"
     printf '%s|%s\n' "$target" "$(sha256sum -- "$target" | awk '{print $1}')" >>"$temp_hashes"
     printf '  deployed %s\n' "${target#"$HOME"/}"
   }
+  generated_root=$(mktemp -d "${TMPDIR:-/tmp}/mango-lite-colors.XXXXXX")
+  effective_palette="$SCRIPT_DIR/colors/palette.conf"
+  installed_palette="$CONFIG_HOME/mango/colors/palette.conf"
+  if [[ -f $installed_palette ]] && is_managed "$installed_palette"; then
+    installed_palette_hash=$(previous_hash "$installed_palette")
+    installed_palette_current=$(sha256sum -- "$installed_palette" | awk '{print $1}')
+    if [[ -n $installed_palette_hash && $installed_palette_current != "$installed_palette_hash" ]]; then
+      effective_palette=$installed_palette
+      echo 'Using the edited installed palette to generate application colors.'
+    fi
+  fi
+  MANGO_LITE_PALETTE="$effective_palette" "$SCRIPT_DIR/colors/generate-colors.sh" "$generated_root"
   for app in mango waybar rofi kitty mako wlogout swaylock xdg-desktop-portal xdg-desktop-portal-wlr; do
     while IFS= read -r -d '' source; do
       relative=${source#"$SCRIPT_DIR/config/$app/"}
+      case "$app/$relative" in
+        mango/colors.conf|kitty/colors.conf|rofi/mango-colors.rasi|waybar/mango-colors.css|mako/colors.conf|mako/config|wlogout/mango-colors.css|swaylock/config) continue ;;
+      esac
       deploy "$source" "$CONFIG_HOME/$app/$relative"
     done < <(find "$SCRIPT_DIR/config/$app" -type f -print0 | sort -z)
   done
   while IFS= read -r -d '' source; do
-    deploy "$source" "$HOME/.local/bin/mango-lite/$(basename -- "$source")"
-  done < <(find "$SCRIPT_DIR/scripts" -maxdepth 1 -type f ! -name 'configure-services.sh' ! -name 'hardware-audit.sh' -print0 | sort -z)
-  chmod u+x "$HOME"/.local/bin/mango-lite/*
+    relative=${source#"$generated_root/"}
+    deploy "$source" "$CONFIG_HOME/$relative"
+  done < <(find "$generated_root" -type f -print0 | sort -z)
+  awk -v color_file="$CONFIG_HOME/mako/colors.conf" '/^include=/ { print "include=" color_file; next } { print }' "$SCRIPT_DIR/config/mako/config" >"$generated_root/mako-config"
+  deploy "$generated_root/mako-config" "$CONFIG_HOME/mako/config"
+  while IFS= read -r -d '' source; do
+    relative=${source#"$SCRIPT_DIR/colors/"}
+    deploy "$source" "$CONFIG_HOME/mango/colors/$relative"
+  done < <(find "$SCRIPT_DIR/colors" -type f -print0 | sort -z)
+
+  # Retire the old flat script deployment only when it is still the project copy.
+  old_prefix="$HOME/.local/bin/mango-lite/"
+  while IFS= read -r old_target; do
+    [[ $old_target == "$old_prefix"* ]] || continue
+    old_hash=$(previous_hash "$old_target")
+    old_backup=$(tac "$temp_backups" | awk -F '|' -v target="$old_target" '$1 == target { print $2; exit }')
+    if [[ -e $old_target || -L $old_target ]]; then
+      current_hash=$(sha256sum -- "$old_target" 2>/dev/null | awk '{print $1}' || true)
+      if [[ -n $old_hash && $current_hash == "$old_hash" ]]; then
+        if [[ -n $old_backup && -e $old_backup ]]; then
+          rm -f -- "$old_target"
+          cp -a -- "$old_backup" "$old_target"
+          printf '  restored pre-Mango Lite file %s\n' "${old_target#"$HOME"/}"
+        else
+          rm -f -- "$old_target"
+          printf '  removed unchanged old script %s\n' "${old_target#"$HOME"/}"
+        fi
+      else
+        printf '  preserved user-modified old script %s\n' "${old_target#"$HOME"/}"
+      fi
+    elif [[ -n $old_backup && -e $old_backup ]]; then
+      mkdir -p -- "$(dirname -- "$old_target")"
+      cp -a -- "$old_backup" "$old_target"
+      printf '  restored missing pre-Mango Lite file %s\n' "${old_target#"$HOME"/}"
+    fi
+    grep -Fvx -- "$old_target" "$temp_managed" >"$temp_managed.new" || true
+    mv -- "$temp_managed.new" "$temp_managed"
+    awk -F '|' -v target="$old_target" '$1 != target' "$temp_hashes" >"$temp_hashes.new" || true
+    mv -- "$temp_hashes.new" "$temp_hashes"
+    awk -F '|' -v target="$old_target" '$1 != target' "$temp_backups" >"$temp_backups.new" || true
+    mv -- "$temp_backups.new" "$temp_backups"
+  done <"$temp_managed"
+  rmdir "$HOME/.local/bin/mango-lite" 2>/dev/null || true
   persist_inventory
+  rm -rf -- "$generated_root"
   rm -f -- "$temp_managed" "$temp_backups" "$temp_hashes"
   trap - EXIT
   echo "Managed file inventory: $managed"

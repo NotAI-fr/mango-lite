@@ -1,0 +1,15 @@
+# Generated from palette.conf. Do not edit by hand.
+background-color=@mako.background@
+text-color=@base.foreground@
+border-color=@base.border@
+progress-color=over @base.border@
+
+[urgency=low]
+border-color=@base.muted@
+
+[urgency=normal]
+border-color=@base.foreground@
+
+[urgency=critical]
+text-color=@base.urgent@
+border-color=@base.urgent@

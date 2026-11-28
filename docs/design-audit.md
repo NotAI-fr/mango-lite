@@ -20,3 +20,7 @@ Reference: the separate `~/dotfiles` directory (read-only). The source repo incl
 Primary references: `i3/config`, `i3/colors.conf`, `i3/modules/keybinds.conf`, `i3/modules/startup.conf`, `polybar/config.ini`, `polybar/layouts/minimal.ini`, `polybar/modules.ini`, `polybar/colors.ini`, `polybar/workspaces.sh`, `rofi/config.rasi`, `rofi/colors.rasi`, `rofi/fonts.rasi`, `rofi/clipboard-menu.sh`, `rofi/cliphist-watch.sh`, `rofi/wallpaper-picker.sh`, `rofi/power-menu.sh`, `kitty/kitty.conf`, `colorschemes/monochrome/kitty/monochrome.conf`, `colorschemes/monochrome/rofi/monochrome.rasi`, `colorschemes/monochrome/polybar/monochrome.ini`, `dunst/dunstrc`, `picom/picom.conf`, `hypr/modules/lookfeel.lua`, and `hypr/modules/binds.lua`.
 
 The Hyprland files were used only to cross-check recent clipboard behavior; the i3 setup remains the primary design reference.
+
+## Configuration implementation
+
+The shared monochrome roles now live in `colors/palette.conf`. Small native-format templates generate the application maps; Kitty's terminal-specific ANSI colors, Rofi's translucent surfaces and other opacity variants remain in labeled app sections. Mango's `config.conf` sources settings, environment, generated colors, appearance, effects, input, rules, bindings and autostart modules. Desktop runtime scripts are installed within `~/.config/mango/scripts/`; only the hardware audit and explicit service setup remain repository tools. See [configuration maintenance](configuration.md) for palette regeneration and [keybindings](keybindings.md) for the complete binding list.

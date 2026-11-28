@@ -1,0 +1,12 @@
+/* Generated from palette.conf. Do not edit by hand. */
+* {
+    background: #1E1E1EBF;
+    background-alt: #2D2D2D99;
+    foreground: #FFFFFFFF;
+    selected: #FFFFFF26;
+    active: #FFFFFF12;
+    urgent: #FF555566;
+    window-background: #000000D9;
+    border-color: #FFFFFFFF;
+    black: #000000;
+}

@@ -1,0 +1,16 @@
+# Generated from palette.conf. Do not edit by hand.
+font=JetBrainsMono Nerd Font
+indicator
+indicator-radius=100
+indicator-thickness=7
+color=@swaylock.background@
+inside-color=@swaylock.inside@
+ring-color=@swaylock.ring@
+key-hl-color=@swaylock.key_highlight@
+text-color=@swaylock.text@
+inside-ver-color=@swaylock.inside_ver@
+ring-ver-color=@swaylock.ring_ver@
+text-ver-color=@swaylock.text_ver@
+inside-wrong-color=@swaylock.inside_wrong@
+ring-wrong-color=@swaylock.ring_wrong@
+text-wrong-color=@swaylock.text_wrong@

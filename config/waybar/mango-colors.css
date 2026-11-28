@@ -1,0 +1,12 @@
+/* Generated from palette.conf. Do not edit by hand. */
+@define-color mango_fg #D3D3D3;
+@define-color mango_muted #555555;
+@define-color mango_inactive #555555;
+@define-color mango_active_bg #D3D3D3;
+@define-color mango_active_fg #000000;
+@define-color mango_hover_bg #555555;
+@define-color mango_hover_fg #FFFFFF;
+@define-color mango_border #555555;
+@define-color mango_urgent #FFFFFF;
+@define-color mango_bar_bg rgba(0, 0, 0, 0.78);
+@define-color mango_tooltip_bg rgba(0, 0, 0, 0.94);

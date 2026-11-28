@@ -1,6 +1,6 @@
 {
     "label" : "lock",
-    "action" : "~/.local/bin/mango-lite/lock",
+    "action" : "'@MANGO_CONFIG_DIR@/scripts/power/lock'",
     "text" : "Lock",
     "keybind" : "l"
 },

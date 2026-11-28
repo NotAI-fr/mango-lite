@@ -1,15 +1,16 @@
+# Generated from palette.conf. Do not edit by hand.
 font=JetBrainsMono Nerd Font
-color=000000
-inside-color=000000cc
-ring-color=555555
-key-hl-color=D3D3D3
-text-color=D3D3D3
-inside-ver-color=000000cc
-ring-ver-color=D3D3D3
-text-ver-color=D3D3D3
-inside-wrong-color=000000cc
-ring-wrong-color=ffffff
-text-wrong-color=ffffff
 indicator
 indicator-radius=100
 indicator-thickness=7
+color=000000
+inside-color=000000cc
+ring-color=555555
+key-hl-color=d3d3d3
+text-color=d3d3d3
+inside-ver-color=000000cc
+ring-ver-color=d3d3d3
+text-ver-color=d3d3d3
+inside-wrong-color=000000cc
+ring-wrong-color=ffffff
+text-wrong-color=ffffff
