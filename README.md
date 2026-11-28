@@ -6,15 +6,16 @@ The repository is being developed on a different machine from the target Lenovo.
 
 ## Quick start
 
-This config installer is for an **already-installed Arch Linux system**. It does not install Arch, partition or format disks, edit bootloaders, or modify fstab. Create a normal user with sudo access and working internet first. Git is needed to clone; if it is not installed, run `sudo pacman -Syu --needed git` before these commands. Replace the placeholder with the repository URL:
+This config installer is for an **already-installed Arch Linux system**. It does not install Arch, partition or format disks, edit bootloaders, or modify fstab. Create a normal user with sudo access and working internet first. A fresh Arch installation may not include Git, so install it before cloning. Replace `REPOSITORY_URL` with the repository URL:
 
 ```sh
+sudo pacman -Syu --needed git
 git clone YOUR_REPOSITORY_URL
 cd mango-lite
 ./install.sh
 ```
 
-Run `install.sh` as the normal user, not root. After one initial confirmation, it bootstraps Paru if needed, installs the complete official package set and required AUR applications with Paru, then backs up and deploys the user configuration. Package-manager prompts and AUR PKGBUILD review remain interactive. Ly, NetworkManager and Bluetooth service changes remain separate and explicitly prompted; see [installation notes](docs/installation.md).
+Run `install.sh` as the normal user, not root. After one initial confirmation, it handles the remaining official and required AUR packages, including bootstrapping Paru if needed and installing wlogout and Luciole. The Paru PKGBUILD is shown for review and `makepkg -si` runs as the normal user. Sudo is used for package-manager operations; normal package transaction and AUR review prompts remain interactive. The installer then backs up and deploys user configuration. Ly, NetworkManager and Bluetooth service changes remain separate and explicitly prompted; see [installation notes](docs/installation.md).
 
 The AUR is community maintained and its packages are not officially vetted by Arch Linux. Review the PKGBUILDs and package transaction proposals before accepting them. Mango Lite asks Paru to retain its review process and never uses `--noconfirm` or `--skipreview`.
 
