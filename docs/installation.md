@@ -17,7 +17,7 @@ Run `./install.sh` as the normal user, never as root. The installer summarizes o
 
 The installer deploys configs and scripts under XDG config locations, generates native color files from the central palette, and records backups and hashes under `$XDG_STATE_HOME/dotfiles/install` (default `~/.local/state/dotfiles/install`). Paru bootstrap logs and build files use `~/.local/state/paru/logs` and `~/.cache/paru/builds`. These neutral XDG locations contain only installer bookkeeping, package logs or temporary build files. If an existing unrelated config occupies a target, its timestamped backup is retained. On repeat installs, user-modified managed files are preserved and reported.
 
-Firefox is included so Super+R has a browser available. When the shortcut first runs, its helper sets Firefox as the HTTP/HTTPS handler only if neither scheme already has a user default; existing browser preferences are left untouched. `xdg-open` then opens the existing or newly established default browser.
+Firefox is included and Super+R launches it directly. To use another browser, change the Super+R command in `config/mango/binds.conf` before installing or in `~/.config/mango/binds.conf` after installation.
 
 Supported flags:
 

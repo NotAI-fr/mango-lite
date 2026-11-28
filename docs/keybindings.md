@@ -4,7 +4,7 @@
 
 | Shortcut | Action |
 |---|---|
-| Super+R | Open the default browser at a blank page through `scripts/utilities/browser`. Firefox is installed by default and becomes the HTTP/HTTPS default only if no browser preference exists. |
+| Super+R | Launch Firefox directly. Change the Super+R command in `binds.conf` to use another browser. |
 | Super+Shift+R | Reload Mango configuration. |
 | Super+Q | Open Kitty. |
 | Super+E | Open Luciole using `scripts/utilities/open-files`. |
